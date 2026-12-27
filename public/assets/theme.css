@@ -1,0 +1,30 @@
+/* Registry theme: loaded last, overrides the earlier styles */
+:root{--bg-0:#eef2f7;--bg-1:#eef2f7;--glass:#fff;--glass-strong:#fff;--stroke:#cbd5e3;--stroke-strong:#9fb0c8;
+--txt:#14213d;--txt-dim:#44546f;--txt-faint:#5f6f89;--brand:#1f5aa6;--brand-2:#1f5aa6;--brand-3:#1f5aa6;
+--ok:#17693f;--warn:#8a5a00;--bad:#a4262c;--grad:linear-gradient(#1f5aa6,#1f5aa6);--grad-soft:linear-gradient(#e3ecf8,#e3ecf8);
+--r-sm:4px;--r-md:6px;--r-lg:8px;--r-pill:4px;--shadow:none;--shadow-glow:none;--ff:system-ui,"Segoe UI",Arial,sans-serif}
+body{background:#eef2f7}
+body::before{content:"";display:block;height:14px;background:repeating-linear-gradient(45deg,#1f5aa6 0 2px,transparent 2px 7px),repeating-linear-gradient(-45deg,#1f5aa6 0 2px,#dbe6f5 2px 7px)}
+.aurora,.topstrip{display:none}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;letter-spacing:0;font-weight:700}
+.grad-text{color:inherit;background:none}
+.nav{background:#fff;border-bottom:1px solid var(--stroke)}
+.btn-primary,.logo .mark,.stepper .s.on i{color:#fff;box-shadow:none}
+.logo .mark svg{stroke:#fff}
+.btn:hover{transform:none;box-shadow:none}
+.btn-primary:hover{background:#17457f}
+:focus-visible{outline:3px solid #1f5aa6;outline-offset:2px}
+.field input,.field select,.field textarea{background:#fff;color:var(--txt);border:1px solid var(--stroke-strong)}
+.field select option{background:#fff}
+.panel .left,.panel .right,.box{background:#fff}
+.panel .right{background:#f6f8fc}
+.result-hero.ok,.result-hero.warn,.result-hero.bad{background:#fff;border:6px double currentColor}
+.result-hero.ok{color:var(--ok)}.result-hero.warn{color:var(--warn)}.result-hero.bad{color:var(--bad)}
+.result-hero.ok h2,.result-hero.warn h2,.result-hero.bad h2,.sig-list li.fail b{color:inherit}
+.result-hero p,.result-hero .meta-row .pill{color:var(--txt-dim)}
+.st-unable{color:#44546f;background:#e4e9f1}.st-superseded,.chip-b,.role .badge{color:#4a3a8c}
+.st-revoked{color:#94245f}
+.data-table tr:hover td{background:#f3f6fb}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hero .verify-card,.verify-card{background:#14213d!important;opacity:1!important;--txt:#fff;--txt-dim:#d5def0;--txt-faint:#aebbd6;--stroke:#ffffff33;--glass:#ffffff12;--glass-strong:#ffffff1f;color:#fff}
+.hero .eyebrow{display:none}

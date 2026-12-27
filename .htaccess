@@ -1,0 +1,44 @@
+# ---------------------------------------------------------------------
+#  DocVerify — project-root hardening.
+#
+#  RECOMMENDED: point the vhost DocumentRoot at the `public/` folder and
+#  the application URLs become /index.php, /verify.php, ...
+#
+#  If you must serve from the project root instead, this file:
+#    * blocks direct HTTP access to app/, storage/ and database/ (defence in depth),
+#    * redirects the bare root to /public/ so the site is still reachable.
+# ---------------------------------------------------------------------
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Serve the application out of /public when the docroot is the project root.
+    RewriteRule ^$ public/ [R=302,L]
+
+    # Also block private folders when the project sits in a subfolder such as /DocVerify/.
+    RewriteRule ^(app|storage|database|bin|tests|docs)(/|$) - [R=404,L]
+</IfModule>
+
+# Never expose the application code, uploads, schema or CLI tools.
+RedirectMatch 404 ^/(app|storage|database|bin|tests|docs)/
+
+<FilesMatch "(^\.|\.sql$|\.md$|\.log$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+php_flag display_errors off
+
+
+# BEGIN local issuer
+SetEnv EDU_API_URL http://127.0.0.1:8081
+SetEnv ALLOW_HTTP true
+SetEnv EDUCATIONAL_API_KEY REPLACE_WITH_YOUR_KEY
+# END local issuer
+
+SetEnv DEMO_SHOW_OTP true

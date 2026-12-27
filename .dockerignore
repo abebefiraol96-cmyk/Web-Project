@@ -1,0 +1,6 @@
+.git
+.env
+storage/uploads/*
+storage/logs/*
+*.key
+*private*.pem

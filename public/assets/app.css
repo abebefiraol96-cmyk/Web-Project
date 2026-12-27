@@ -1,0 +1,73 @@
+/* =========================================================
+   DocVerify — PHP backend additions
+   ---------------------------------------------------------
+   Small set of classes used by the server-rendered pages that
+   are not part of the static front-end skeleton. Loaded after
+   styles.css so the look and feel stays identical.
+   ========================================================= */
+
+/* --- result hero variants (status dependant) --------------- */
+.result-hero.warn{background:linear-gradient(120deg,rgba(245,158,11,.18),rgba(245,158,11,.04));border:1px solid rgba(245,158,11,.4)}
+.result-hero.bad{background:linear-gradient(120deg,rgba(239,68,68,.18),rgba(239,68,68,.04));border:1px solid rgba(239,68,68,.4)}
+.result-hero.warn h2{color:#ffe6bf}
+.result-hero.bad h2{color:#ffd0d0}
+.result-hero .seal circle,.result-hero .seal path{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.result-hero.ok   .seal circle,.result-hero.ok   .seal path{stroke:var(--ok)}
+.result-hero.warn .seal circle,.result-hero.warn .seal path{stroke:var(--warn)}
+.result-hero.bad  .seal circle,.result-hero.bad  .seal path{stroke:var(--bad)}
+.result-hero .meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.result-hero .meta-row .pill{font-size:.72rem;padding:5px 12px;border-radius:var(--r-pill);
+  background:rgba(255,255,255,.06);border:1px solid var(--stroke);color:var(--txt-dim)}
+
+/* --- signature / integrity list states --------------------- */
+.sig-list li.fail svg{stroke:var(--bad)}
+.sig-list li.skip svg{stroke:var(--warn)}
+.sig-list li.fail b{color:#ffd0d0}
+
+/* --- inline validation (registration / forms) -------------- */
+.field-error{color:var(--bad);font-size:.76rem;font-weight:600;margin-top:6px}
+.field.is-error input,.field.is-error select,.field.is-error textarea{border-color:var(--bad)}
+
+/* --- button styled as a link (OTP resend) ------------------ */
+.link-btn{background:none;border:none;color:var(--brand);font:inherit;font-weight:700;
+  cursor:pointer;padding:0;text-decoration:underline}
+.link-btn:hover{color:var(--brand-2)}
+
+/* --- misc -------------------------------------------------- */
+.pill{display:inline-block;font-size:.72rem;padding:4px 10px;border-radius:var(--r-pill);
+  background:rgba(255,255,255,.06);border:1px solid var(--stroke);color:var(--txt-dim)}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.toolbar .grow{flex:1}
+form.inline{display:inline}
+
+/* Shared manual review page */
+.review-page { display: grid; gap: 20px; }
+.review-table td, .review-ocr { white-space: pre-wrap; overflow-wrap: anywhere; }
+.review-table .review-different { background: rgba(224, 115, 44, .14); }
+.review-table .review-same strong { color: #16835c; }
+.review-table .review-different strong { color: #b65a19; }
+.review-table .review-missing strong { opacity: .75; }
+.review-ocr { max-height: 28rem; overflow: auto; padding: 14px; border: 1px solid var(--stroke); border-radius: 8px; }
+
+/* Former inline styles. !important keeps the priority they had as style attributes. */
+.u-display-inline { display:inline !important; }
+.u-padding-top-18px { padding-top:18px !important; }
+.u-margin-8px-0-16px { margin:-8px 0 16px !important; }
+.u-padding-top-44px { padding-top:44px !important; }
+.u-font-size-1rem-margin-22px-0-14px { font-size:1rem !important; margin:22px 0 14px !important; }
+.u-overflow-x-auto { overflow-x:auto !important; }
+.u-min-width-600px { min-width:600px !important; }
+.u-margin-top-16px { margin-top:16px !important; }
+.u-font-size-1-05rem-margin-bottom-20px { font-size:1.05rem !important; margin-bottom:20px !important; }
+.u-margin-top-22px { margin-top:22px !important; }
+.u-margin-top-10px { margin-top:10px !important; }
+.u-margin-bottom-40px { margin-bottom:40px !important; }
+.u-margin-top-0 { margin-top:0 !important; }
+.u-padding-top-0 { padding-top:0 !important; }
+.u-margin-top-18px { margin-top:18px !important; }
+.u-margin-top-14px { margin-top:14px !important; }
+.u-padding-top-32px { padding-top:32px !important; }
+.u-margin-bottom-22px { margin-bottom:22px !important; }
+.u-margin-top-12px { margin-top:12px !important; }
+.u-padding-top-28px { padding-top:28px !important; }
+.u-max-width-760px { max-width:760px !important; }

@@ -1,0 +1,35 @@
+# The verifier reaches the lab LAN, so it uses the host network.
+# Results are stored in MySQL on the host at 127.0.0.1. Domain records are separate.
+# Create that database with database/01_schema.sql
+# before starting the app. Set DB_PASS if the MySQL account has a password.
+services:
+  app:
+    build: .
+    network_mode: host
+    volumes:
+      - ./storage/uploads:/var/www/html/storage/uploads
+    environment:
+      APP_ENV: production
+      APP_BASE_URL: /
+      MAIL_TRANSPORT: ${MAIL_TRANSPORT:-log}
+      MAIL_HOST: ${MAIL_HOST:-}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_SECURE: ${MAIL_SECURE:-tls}
+      MAIL_USER: ${MAIL_USER:-}
+      MAIL_PASS: ${MAIL_PASS:-}
+      MAIL_FROM: ${MAIL_FROM:-no-reply@docverify.example}
+      DB_HOST: 127.0.0.1
+      DB_NAME: doc_verify
+      DB_USER: docverify
+      DB_PASS: ${DB_PASS:?set DB_PASS}
+      EDU_API_URL: https://10.16.201.207
+      IDENTITY_API_URL: https://10.16.202.71
+      EMPLOYMENT_API_URL: https://10.16.200.178
+      FINANCIAL_API_URL: https://10.16.203.203
+      EDUCATIONAL_API_KEY: ${EDUCATIONAL_API_KEY:?set EDUCATIONAL_API_KEY}
+      IDENTITY_API_KEY: ${IDENTITY_API_KEY:?set IDENTITY_API_KEY}
+      EMPLOYMENT_API_KEY: ${EMPLOYMENT_API_KEY:?set EMPLOYMENT_API_KEY}
+      FINANCIAL_API_KEY: ${FINANCIAL_API_KEY:?set FINANCIAL_API_KEY}
+      QR_BASE_URL: ${QR_BASE_URL:-}
+      LAB_CA_FILE: /var/www/html/storage/pki/lab-ca.crt
+      PKI_CA_FILE: /var/www/html/storage/pki/lab-ca.crt
